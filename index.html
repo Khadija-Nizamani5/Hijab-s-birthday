@@ -1,1 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Magical Surprise for Hijab ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c6 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            perspective: 1200px;
+        }
+
+        /* Twinkling ambient glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            filter: blur(120px);
+            top: -5%;
+            left: -5%;
+        }
+
+        /* Top Guided Hint Box */
+        .hint-badge {
+            position: absolute;
+            top: 12%;
+            color: #ff477e;
+            font-size: 1.15rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 24px;
+            border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.15);
+            letter-spacing: 0.5px;
+            animation: gentlePulse 2s infinite ease-in-out;
+            z-index: 20;
+        }
+
+        /* STAGE 1: Gift Box Animation */
+        #giftBox {
+            font-size: 8.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: softBounce 2s infinite;
+            user-select: none;
+        }
+        #giftBox:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* STAGE 2: Envelope Box Design */
+        #envelopeWrapper {
+            display: none;
+            width: 280px;
+            height: 190px;
+            background: #ff5c8a;
+            position: relative;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            transition: transform 0.4s ease;
+        }
+
+        /* Envelope Flap */
+        #envelopeWrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 105px solid #ff0a54;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+            z-index: 5;
+        }
+
+        /* Open Flap Animation */
+        #envelopeWrapper.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* STAGE 3: The Letter Component */
+        .sweet-letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 260px;
+            height: 170px;
+            background: #fffefb;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 3;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        /* Smooth slide & expand to center stage */
+        #envelopeWrapper.open .sweet-letter.popup {
+            width: 440px;
+            height: auto;
+            min-height: 340px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 100;
+            opacity: 1;
+            box-shadow: 0 25px 55px rgba(255, 10, 84, 0.18);
+            padding: 35px;
+            border: 1.5px dashed #ffb3c6;
+        }
+
+        /* Letter Inside Typography */
+        .sweet-letter h1 {
+            color: #ff0a54;
+            font-size: 2.4rem;
+            margin-bottom: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .sweet-letter p {
+            color: #4f4f4f;
+            font-size: 1.15rem;
+            line-height: 1.75;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* Blinking Typewriter Cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #ff477e;
+            margin-left: 4px;
+            animation: blinker 0.8s infinite;
+        }
+
+        /* Animations Keyframes */
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); opacity: 0.95; }
+        }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* Party System Elements */
+        .celeb-balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 45px;
+            height: 55px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 1;
+            animation: riseUp 5s linear forwards;
+        }
+        .celeb-balloon::after {
+            content: '🎈';
+            position: absolute;
+            bottom: -14px;
+            left: 9px;
+            font-size: 12px;
+        }
+        .celeb-confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            z-index: 2;
+            top: -10px;
+            animation: spiralFall 4s linear forwards;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+            100% { transform: translateY(-125vh) rotate(20deg); opacity: 0; }
+        }
+        @keyframes spiralFall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(115vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Interaction Pop Sound Tracker -->
+    <audio id="clickAudio" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+
+    <!-- Guide Instruction Badge -->
+    <div class="hint-badge" id="guideText">Tap the gift box to open! 🎁</div>
+
+    <!-- STAGE 1: The Interactive Box -->
+    <div id="giftBox" onclick="openBoxStage()">🎁</div>
+
+    <!-- STAGE 2 & 3: The Pink Envelope and Hidden Custom Letter -->
+    <div id="envelopeWrapper" onclick="openEnvelopeStage()">
+        <div class="sweet-letter" id="letterPaper" onclick="triggerWishesStage(event)">
+            <!-- Main Content Container -->
+            <div id="contentBox" style="display: none;">
+                <h1 id="bdayTitle"></h1>
+                <p id="bdayMessage"></p><span class="typing-cursor" id="typeCursor"></span>
+                <div style="font-size: 2.2rem; margin-top: 25px; text-align: center; letter-spacing: 4px;">👑✨💕🌸🎂</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom English Setup Information
+        const recipientName = "Hijab"; 
+        const wishTitle = `Happy Birthday, ${recipientName}! 🎉`;
+        const wishLetterText = "Today is an incredibly special day because it's the day you brought your wonderful light into this world! ✨ Wishing you a truly beautiful year ahead, overflowing with sweet smiles, pure happiness, and infinite success. May every beautiful dream hidden in your heart blossom into reality. Keep shining bright and glowing, always! Happy Birthday! 💝🍰💫";
+
+        let currentActiveStage = 1;
+
+        function playPopEffect() {
+            const soundObj = document.getElementById('clickAudio');
+            if(soundObj) soundObj.play().catch(() => {});
+        }
+
+        // Action 1: Box Opener
+        function openBoxStage() {
+            if (currentActiveStage !== 1) return;
+            playPopEffect();
+            
+            document.getElementById('giftBox').style.display = 'none';
+            const env = document.getElementById('envelopeWrapper');
+            env.style.display = 'block';
+            
+            document.getElementById('guideText').innerText = "Look, a cute pink letter! Tap it to open ✉️";
+            currentActiveStage = 2;
+        }
+
+        // Action 2: Flap Opener & Letter Popout
+        function openEnvelopeStage() {
+            if (currentActiveStage !== 2) return;
+            playPopEffect();
+            
+            const env = document.getElementById('envelopeWrapper');
+            env.classList.add('open'); 
+            
+            document.getElementById('guideText').innerText = "Tap the letter to read your wish! 📝";
+
+            setTimeout(() => {
+                const sheet = document.getElementById('letterPaper');
+                sheet.classList.add('popup'); 
+                currentActiveStage = 3;
+            }, 550);
+        }
+
+        // Action 3: Typewriter Display Engine & Party Spawner
+        function triggerWishesStage(event) {
+            event.stopPropagation(); // Restricts the background click listener execution
+            if (currentActiveStage !== 3) return;
+            playPopEffect();
+
+            document.getElementById('guideText').style.display = 'none';
+            document.getElementById('contentBox').style.display = 'block';
+            
+            // Text Writer Animation Setup
+            document.getElementById('bdayTitle').innerText = wishTitle;
+            let textIndex = 0;
+            const targetParagraph = document.getElementById('bdayMessage');
+            
+            function runTypewriter() {
+                if (textIndex < wishLetterText.length) {
+                    targetParagraph.innerHTML += wishLetterText.charAt(textIndex);
+                    textIndex++;
+                    setTimeout(runTypewriter, 35); // typing speed setting
+                } else {
+                    document.getElementById('typeCursor').style.display = 'none';
+                }
+            }
+            runTypewriter();
+
+            // Fire Celebration Loops
+            setInterval(generateBalloon, 380);
+            setInterval(generateConfetti, 140);
+            
+            currentActiveStage = 4; // Complete
+        }
+
+        // Particle Generators
+        function generateBalloon() {
+            const el = document.createElement('div');
+            el.classList.add('celeb-balloon');
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 2 + 3.5) + 's';
+            const tones = ['#ff0a54', '#ff477e', '#ff7096', '#ffb3c6', '#70e000', '#4cc9f0', '#ffb703'];
+            el.style.background = tones[Math.floor(Math.random() * tones.length)];
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5500);
+        }
+
+        function generateConfetti() {
+            const el = document.createElement('div');
+            el.classList.add('celeb-confetti');
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 1.8 + 2.2) + 's';
+            el.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+            const tones = ['#ffd166', '#ef476f', '#118ab2', '#06d6a0', '#ffffff', '#ff9f1c', '#f72585'];
+            el.style.backgroundColor = tones[Math.floor(Math.random() * tones.length)];
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
